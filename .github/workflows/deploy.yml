@@ -27,6 +27,11 @@ jobs:
                       port: 22
                       username: u3017569
                       target: /var/www/u3017569/data/www/vesna-clinic.ru/wp-content/plugins/privacy-policy
+                    - id: treat
+                      host: 37.140.192.70
+                      port: 22
+                      username: u3537409
+                      target: /var/www/u3537409/data/www/treatclinic.ru/wp-content/plugins/privacy-policy
         steps:
             - name: Checkout repository
               uses: actions/checkout@v4

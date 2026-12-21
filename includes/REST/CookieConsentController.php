@@ -154,13 +154,18 @@ final class CookieConsentController {
 	}
 
 	public function get_consent( WP_REST_Request $request ) {
+		$no_cache_headers = array(
+			'Cache-Control' => 'no-store, no-cache, must-revalidate, max-age=0',
+		);
+
 		if ( empty( $_COOKIE[ self::COOKIE_NAME ] ) ) {
 			return new WP_REST_Response(
 				array(
 					'success' => false,
 					'message' => 'Согласие не найдено.',
 				),
-				404
+				200,
+				$no_cache_headers
 			);
 		}
 
@@ -173,7 +178,8 @@ final class CookieConsentController {
 					'success' => false,
 					'message' => 'Согласие не найдено.',
 				),
-				404
+				200,
+				$no_cache_headers
 			);
 		}
 
@@ -182,7 +188,8 @@ final class CookieConsentController {
 				'success' => true,
 				'data'    => $item,
 			),
-			200
+			200,
+			$no_cache_headers
 		);
 	}
 
